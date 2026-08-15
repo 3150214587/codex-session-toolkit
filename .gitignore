@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 工具产出（可能含个人聊天内容，绝不入库）
+codex-export-*.md
+codex-handoff-*.md
+会话导出-*.md
+交接稿-*.md
+*.jsonl
+*.sqlite
+*.db
+
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
