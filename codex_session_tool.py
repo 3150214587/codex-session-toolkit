@@ -158,15 +158,15 @@ def classify(t, bucket):
     if "已归档" in tags:
         advice = "已归档"
     elif "子线程" in tags:
-        advice = "可清理 · 后台子线程，不是你主动建的"
+        advice = "可清理 · 后台子线程"
     elif "记录缺失" in tags:
-        advice = "可清理 · 聊天内容文件已经不在了"
+        advice = "可清理 · 聊天记录已丢失"
     elif "空会话" in tags and t["days"] > 30:
-        advice = "可清理 · 几乎没内容且很久没动"
+        advice = "可清理 · 空会话且很久没动"
     elif "久未使用" in tags:
-        advice = "可清理 · 超过 90 天没打开过"
+        advice = "可清理 · 90 天没打开过"
     elif "超大" in tags:
-        advice = "建议交接 · 太大了容易聊不动"
+        advice = "建议交接 · 太大容易聊不动"
     elif "陈旧" in tags:
         advice = "留意 · 一个多月没动"
     else:

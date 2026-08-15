@@ -192,8 +192,16 @@ class App(tk.Tk):
 
     # ------------------------------------------------------------ 辅助
     def say(self, text):
-        self.log.insert("end", text if text.endswith("\n") else text + "\n")
-        self.log.see("end")
+        # tkinter 不是线程安全的，后台线程必须把 UI 操作调度回主线程
+        def _do():
+            self.log.insert("end", text if text.endswith("\n") else text + "\n")
+            self.log.see("end")
+        self.after(0, _do)
+
+    def set_badge(self, healthy):
+        self.after(0, lambda: self.badge.config(
+            text="● 配置正常" if healthy else "● 配置有问题，请点一键修复",
+            fg=OK if healthy else BAD))
 
     def bg(self, fn):
         threading.Thread(target=fn, daemon=True).start()
@@ -284,8 +292,7 @@ class App(tk.Tk):
 
     def _badge_check(self):
         code, _ = run_capture(core.cmd_doctor, argparse.Namespace())
-        self.badge.config(text="● 配置正常" if code == 0 else "● 配置有问题，请点一键修复",
-                          fg=OK if code == 0 else BAD)
+        self.set_badge(code == 0)
 
     def select_all(self):
         self.tree.selection_set([str(i) for i in range(len(self.shown))])
@@ -296,8 +303,7 @@ class App(tk.Tk):
         if not ids:
             messagebox.showinfo("没有可清理的", "当前筛选下没有找到建议清理的会话。")
             return
-        self.tree.selection_set(ids)
-        self._status()
+        self.after(0, lambda: (self.tree.selection_set(ids), self._status()))
         self.say(f"\n已智能选中 {len(ids)} 条可清理会话（后台子线程 / 记录缺失 / "
                  f"超过 90 天没动 / 几乎空白且很久没动）。\n"
                  f"确认无误后点右下角「🗑 删除」或直接按 Delete 键。")
@@ -309,8 +315,7 @@ class App(tk.Tk):
             code, out = run_capture(core.cmd_doctor, argparse.Namespace())
             self.say(out.strip())
             self.say("\n✅ 一切正常。" if code == 0 else "\n⚠️ 发现问题，点「一键修复」即可。")
-            self.badge.config(text="● 配置正常" if code == 0 else "● 配置有问题，请点一键修复",
-                              fg=OK if code == 0 else BAD)
+            self.set_badge(code == 0)
         self.bg(job)
 
     def do_fix(self):
@@ -324,8 +329,7 @@ class App(tk.Tk):
             code, out = run_capture(core.cmd_fix, argparse.Namespace())
             self.say(out.strip())
             self.say("\n✅ 修复完成，请重启 Codex。" if code == 0 else "\n⚠️ 仍有问题。")
-            self.badge.config(text="● 配置正常" if code == 0 else "● 仍有问题",
-                              fg=OK if code == 0 else BAD)
+            self.set_badge(code == 0)
         self.bg(job)
 
     def do_scan_one(self):
