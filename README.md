@@ -258,6 +258,26 @@ Invalid 'input[10].id': 'resp_..._msg'. Expected an ID that begins with 'msg'.
 
 理论上兼容任何用 `~/.codex/state_5.sqlite` 的 Codex 版本。CC Switch 相关功能在没装 CC Switch 时会自动跳过。
 
+---
+
+## 支持一下
+
+这个工具是在自己踩坑之后做出来的 —— 为了搞清楚「历史为什么会凭空消失」，翻了 Codex 和 CC Switch 的二进制、做了几轮对照实验，最后把结论和修复都写进了代码。
+
+如果它帮你找回了会话、省下了折腾配置的时间，欢迎请我喝杯咖啡 ☕
+当然，**给个 ⭐ Star 或者提个 Issue 同样是很大的鼓励**，工具本身永久免费开源。
+
+<img src="screenshots/sponsor.png" width="220" alt="赞赏码">
+
+## 参与贡献
+
+欢迎提 Issue 和 PR。如果你遇到了新的会话异常，附上这两条命令的输出会很有帮助（它们不含任何聊天内容）：
+
+```bash
+python codex_session_tool.py doctor
+python codex_session_tool.py scan --all
+```
+
 ## License
 
 MIT
