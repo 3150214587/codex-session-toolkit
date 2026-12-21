@@ -6,7 +6,7 @@
 ![platform](https://img.shields.io/badge/platform-Windows-0078D6)
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![deps](https://img.shields.io/badge/dependencies-none-success)
-![license](https://img.shields.io/badge/license-MIT-green)
+[![MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-green)](LICENSE)
 
 ---
 
@@ -265,7 +265,7 @@ Invalid 'input[10].id': 'resp_..._msg'. Expected an ID that begins with 'msg'.
 这个工具是在自己踩坑之后做出来的 —— 为了搞清楚「历史为什么会凭空消失」，翻了 Codex 和 CC Switch 的二进制、做了几轮对照实验，最后把结论和修复都写进了代码。
 
 如果它帮你找回了会话、省下了折腾配置的时间，欢迎请我喝杯咖啡 ☕
-当然，**给个 ⭐ Star 或者提个 Issue 同样是很大的鼓励**，工具本身永久免费开源。
+当然，**给个 ⭐ Star 或者提个 Issue 同样是很大的鼓励**，工具本身永久免费，源码公开。
 
 <img src="screenshots/sponsor.png" width="220" alt="赞赏码">
 
@@ -280,4 +280,4 @@ python codex_session_tool.py scan --all
 
 ## License
 
-MIT
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
